@@ -1,16 +1,19 @@
-package com.kharzixen.orderservice.Dto;
+package com.kharzixen.orderservice.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class CartItemDto {
+public class CartDto {
     private String id;
-    private String productId;
-    private int quantity;
+    private String userId;
+
+    private List<CartItemDto> itemList;
 }

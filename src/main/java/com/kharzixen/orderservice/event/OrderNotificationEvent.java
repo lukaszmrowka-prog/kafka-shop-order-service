@@ -14,5 +14,5 @@ public class OrderNotificationEvent {
     private UUID orderId;
     private String userId;
     private ZonedDateTime creationDate;
-    private String message;
+    private String status;
 }

@@ -27,5 +27,5 @@ public class Order {
 
     @OneToMany(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Builder.Default
-    private List<OrderItem> OrderItemList = new ArrayList<>();
+    private List<OrderItem> orderItemList = new ArrayList<>();
 }
