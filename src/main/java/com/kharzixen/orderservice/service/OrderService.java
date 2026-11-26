@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kharzixen.orderservice.dto.CartDto;
 import com.kharzixen.orderservice.dto.CartItemDto;
 import com.kharzixen.orderservice.dto.InventoryDto;
+import com.kharzixen.orderservice.dto.OrderDto;
 import com.kharzixen.orderservice.client.CartClient;
 import com.kharzixen.orderservice.error_handling.exceptions.OrderBadRequestException;
 import com.kharzixen.orderservice.event.OrderNotificationEvent;
@@ -37,7 +38,7 @@ public class OrderService {
 
 
 
-    public String createOrder(String cartId) {
+    public OrderDto createOrder(String cartId) {
 
         //catch errors, http status etc
         CartDto cart = cartClient.getCartById(cartId);
@@ -76,7 +77,12 @@ public class OrderService {
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
-        return "ORDER PLACED AS PENDING";
+        return OrderMapper.INSTANCE.modelToDto(savedOrder);
+    }
+
+    @Transactional
+    public Optional<OrderDto> getOrder(UUID orderId) {
+        return orderRepository.findById(orderId).map(OrderMapper.INSTANCE::modelToDto);
     }
 
     @Transactional
